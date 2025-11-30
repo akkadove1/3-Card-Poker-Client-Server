@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Just Starts the border pane -->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ServerMainController">
+    <!-- Aims for the top side of the border pane -->
+    <top>
+        <VBox spacing="5" style="-fx-padding: 10;">
+            <Label text="3 Card Poker - Server Dashboard"
+                   styleClass="title-label"/>
+            <HBox spacing="15">
+                <Label fx:id="portLabel" text="Port: 0"/>
+                <Label fx:id="clientCountLabel" text="Clients: 0"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="stopServerButton"
+                        text="Stop Server"
+                        onAction="#onStopServerClicked"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Aims for the center of the border pane -->
+    <center>
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Game / Connection Events:"/>
+            <ListView fx:id="eventList"/>
+        </VBox>
+    </center>
+</BorderPane>

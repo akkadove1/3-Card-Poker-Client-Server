@@ -1,0 +1,97 @@
+/* Global defaults */
+
+.root {
+    -fx-background-color: #2b2b2b;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-text-fill: #f0f0f0;
+}
+
+.label {
+    -fx-text-fill: #f0f0f0;
+}
+
+.title-label {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffd700; /* goldish */
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-padding: 6 16 6 16;
+}
+
+.menu-bar .label {
+    -fx-text-fill: black;
+}
+
+/* Shared styling for main screens (welcome, game, result)  */
+
+/* Fonts + base text style for the three main screens */
+.welcome-root,
+.game-root,
+.result-root {
+    -fx-font-size: 16px;
+    -fx-font-family: "Segoe Script", "Brush Script MT", "Comic Sans MS", cursive;
+    -fx-background-color: #202020; /* fallback when no image / green theme */
+}
+
+/* Make labels & buttons bold on those screens */
+.welcome-root .label,
+.game-root .label,
+.result-root .label,
+.welcome-root .button,
+.game-root .button,
+.result-root .button {
+    -fx-font-weight: bold;
+}
+
+/* Default poker-table background for all three screens */
+.welcome-root,
+.game-root,
+.result-root {
+    -fx-background-image: url("/images/updatedpoker.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+/* bigger text in the Game Info list on the game screen */
+.game-root .list-view .list-cell {
+    -fx-font-size: 14px;
+}
+
+/* Dim / opacity panels */
+
+/* Dark translucent panel so text is readable on the welcome screen */
+.welcome-panel {
+    -fx-background-color: rgba(0, 0, 0, 0.75);
+    -fx-background-radius: 16;
+    -fx-padding: 25;
+}
+
+/* Similar overlay panels for game & result screens */
+.game-panel,
+.result-panel {
+    -fx-background-color: rgba(0, 0, 0, 0.75);
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+}
+
+/*  Green theme override (for NewLook button)  */
+
+/*
+ * When the root also has the "green-theme" style class,
+ * override the poker image and show a green felt background instead.
+ */
+.welcome-root.green-theme,
+.game-root.green-theme,
+.result-root.green-theme {
+    -fx-background-image: none;
+    -fx-background-color: linear-gradient(#005500, #003300);
+}
+
+
+.fullscreen-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.55); /* tweak 0.55 to darker/lighter */
+}

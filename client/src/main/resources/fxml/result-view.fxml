@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ResultController"
+           fx:id="resultStack"
+           styleClass="result-root">
+
+    <children>
+
+        <!-- Full-screen dark overlay over background (same as game) -->
+        <Region styleClass="fullscreen-overlay"
+                mouseTransparent="true"
+                StackPane.alignment="CENTER"
+                maxWidth="Infinity"
+                maxHeight="Infinity"/>
+
+        <!-- Actual content in a centered panel -->
+        <VBox fx:id="rootPane"
+              alignment="CENTER"
+              spacing="20"
+              styleClass="result-panel"
+              style="-fx-padding: 40;">
+
+            <Label fx:id="resultMessageLabel"
+                   text="You won!"
+                   styleClass="title-label"/>
+
+            <Label fx:id="handResultAmountLabel"
+                   text="This hand: +$0"/>
+
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="Play Another Game"
+                        onAction="#onPlayAgainClicked"/>
+
+                <Button text="Exit"
+                        onAction="#onExitClicked"/>
+            </HBox>
+        </VBox>
+    </children>
+</StackPane>

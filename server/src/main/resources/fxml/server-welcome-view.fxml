@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<!-- Creates a anchorpane -->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ServerWelcomeController">
+
+    <!-- Adds to the elements of the Anchorpane -->
+    <children>
+        <VBox spacing="15" alignment="CENTER">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+
+            <Label text="3 Card Poker - Server"
+                   styleClass="title-label"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Label text="Port:"/>
+                <TextField fx:id="portField"
+                           promptText="e.g. 5555"
+                           maxWidth="200"/>
+            </HBox>
+
+            <Button fx:id="startButton"
+                    text="Start Server"
+                    onAction="#onStartServerClicked"/>
+
+            <Label fx:id="statusLabel"
+                   text="Status: Waiting to start"/>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+
+<StackPane xmlns="http://javafx.com/javafx/8.0.171"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="GameController"
+           fx:id="rootStack"
+           styleClass="game-root">
+
+    <children>
+
+        <!-- Full-screen dark overlay over the background image -->
+        <Region styleClass="fullscreen-overlay"
+                mouseTransparent="true"
+                StackPane.alignment="CENTER"
+                maxWidth="Infinity"
+                maxHeight="Infinity"/>
+
+        <!--  original BorderPane layout -->
+        <BorderPane fx:id="rootPane">
+
+            <right>
+                <VBox alignment="CENTER" spacing="10" style="-fx-padding: 10;">
+                    <Label text="Deck"/>
+                    <ImageView fx:id="deckImage"
+                               fitWidth="80"
+                               fitHeight="120"
+                               preserveRatio="true"/>
+                </VBox>
+            </right>
+
+            <!-- Menu Bar -->
+            <top>
+                <MenuBar>
+                    <menus>
+                        <Menu text="Options">
+                            <items>
+                                <MenuItem text="Fresh Start" onAction="#onFreshStart"/>
+                                <MenuItem text="New Look" onAction="#onNewLook"/>
+                                <MenuItem text="Exit" onAction="#onExit"/>
+                            </items>
+                        </Menu>
+                    </menus>
+                </MenuBar>
+            </top>
+
+            <!-- Game Info List (on the left side) -->
+            <left>
+                <VBox spacing="5">
+                    <Label text="Game Info"/>
+                    <ListView fx:id="gameInfoList"/>
+                </VBox>
+            </left>
+
+            <!-- Cards -->
+            <center>
+                <VBox spacing="20" style="-fx-padding: 10">
+
+                    <VBox spacing="5">
+                        <Label text="Dealer"/>
+                        <HBox spacing="10">
+                            <ImageView fx:id="dealerCard1" fitWidth="80" fitHeight="120" preserveRatio="true"/>
+                            <ImageView fx:id="dealerCard2" fitWidth="80" fitHeight="120" preserveRatio="true"/>
+                            <ImageView fx:id="dealerCard3" fitWidth="80" fitHeight="120" preserveRatio="true"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Player"/>
+                        <HBox spacing="10">
+                            <ImageView fx:id="playerCard1" fitWidth="80" fitHeight="120" preserveRatio="true"/>
+                            <ImageView fx:id="playerCard2" fitWidth="80" fitHeight="120" preserveRatio="true"/>
+                            <ImageView fx:id="playerCard3" fitWidth="80" fitHeight="120" preserveRatio="true"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </center>
+
+            <!-- wagers -->
+            <bottom>
+                <VBox spacing="10" style="-fx-padding: 10;">
+                    <HBox spacing="10">
+                        <Label text="Ante:"/>
+                        <TextField fx:id="anteField" promptText="5 - 25" maxWidth="80"/>
+
+                        <Label text="Pair Plus: "/>
+                        <TextField fx:id="pairPlusField" promptText="5 - 25" maxWidth="80"/>
+
+                        <Label text="Play Wager:"/>
+                        <Label fx:id="playWagerLabel" text="\$0"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <!-- cash display -->
+                        <Label text="Cash:"/>
+                        <Label fx:id="cashLabel" text="\$0"/>
+
+                        <Label text="Total Winnings:"/>
+                        <Label fx:id="totalWinningsLabel" text="\$0"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Button fx:id="confirmBetButton"
+                                text="Confirm Bet"
+                                onAction="#onConfirmBet"/>
+
+                        <Button fx:id="dealButton" text="Deal" onAction="#onDeal"/>
+                        <Button fx:id="playButton" text="Play" onAction="#onPlay"/>
+                        <Button fx:id="foldButton" text="Fold" onAction="#onFold"/>
+                    </HBox>
+                </VBox>
+            </bottom>
+
+        </BorderPane>
+    </children>
+</StackPane>

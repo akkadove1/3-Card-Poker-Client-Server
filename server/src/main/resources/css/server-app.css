@@ -1,0 +1,8 @@
+.root {
+    -fx-font-family: "Segoe UI", "Sans-Serif";
+}
+
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
