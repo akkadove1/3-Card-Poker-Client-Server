@@ -1,109 +1,66 @@
-3-Card Poker – Client/Server Networked Game
-Author: Omar Akkad
-Course: CS Project 3
-Overview
+# 3-Card Poker – Client/Server Project
 
-This project implements a complete 3-Card Poker game using a client/server architecture. The server is responsible for handling the game logic, dealing cards, evaluating hands, and communicating results to clients. The client provides a JavaFX interface that allows players to place bets, view their cards, and play the game.
+This is a 3-Card Poker game built with a client/server setup. The server handles all the game logic, dealing cards, and sending results back to clients. The client has a simple JavaFX interface where you can place bets, see your cards, and choose Play or Fold.
 
-The goal of the project is to combine networking, GUI development, and object-oriented programming into one working application.
+## Server
+- Lets you start or stop the server
+- Shows connected clients and basic stats
+- Runs all the poker logic (hand evaluation, dealer qualification, payouts)
+- Communicates with all clients over sockets
 
-Features
-Server
+## Client
+- Connects to the server with an IP and port
+- Lets the user place Ante and Pair Plus bets
+- Shows the player’s cards, dealer cards, and round results
+- Sends the user’s decision (Play/Fold) back to the server
 
-JavaFX interface for starting and stopping the server
+## Game Logic
+The game includes the usual 3-Card Poker hands:
+- High Card
+- Pair
+- Flush
+- Straight
+- Three of a Kind
+- Straight Flush
 
-Displays the number of connected clients, games played, and dealer actions
+Dealer must have at least Queen-high to qualify.  
+Pair Plus payouts are handled separately from the main game.
 
-Implements the full 3-Card Poker rules
+## Technologies Used
+- Java
+- JavaFX
+- Maven
+- Java Sockets (TCP networking)
+- JUnit (for a few tests)
 
-Handles all communication with clients using Java sockets
-
-Client
-
-JavaFX interface for connecting to the server
-
-Allows the user to place Ante and Pair Plus bets
-
-Shows player cards, dealer cards, and results
-
-Sends user decisions (Play or Fold) to the server
-
-Game Logic
-
-Evaluation of all standard 3-Card Poker hands:
-High Card, Pair, Flush, Straight, Three of a Kind, Straight Flush
-
-Dealer qualification (Queen high or better)
-
-Pair Plus payout calculations
-
-Comparison of dealer and player hands
-
-Testing
-
-JUnit tests verifying:
-
-Hand evaluation logic
-
-Pair Plus payout logic
-
-Hand comparison logic
-
-Technologies Used
-
-Java
-
-JavaFX
-
-Java Sockets (Networking)
-
-Maven
-
-JUnit
-
-Project Structure
+## Project Structure
 3-Card-Poker-Client-Server/
-   client/
-      src/
-      pom.xml
-   server/
-      src/
-      pom.xml
-   README.md
+    client/
+        src/
+        pom.xml
+    server/
+        src/
+        pom.xml
 
-How to Run
-Running the Server
+## How to Run
 
-Open the project in IntelliJ.
+### Server
+1. Open the server module.
+2. Run the main class.
+3. Enter a port number.
+4. Start the server.
 
-Navigate to the server module’s main class.
+### Client
+1. Open the client module.
+2. Run the main class.
+3. Enter the server’s IP + port.
+4. Place bets and play a round.
 
-Run the server application.
+## Demo Video
+Video demonstration link:  
+https://uic.zoom.us/rec/share/PghTfEvMVdfwVqaWKqPz01kh8ELs6t0AWxVs_GgdzEgaJa-QJV-fe4Amu1OCJCI.gADKYK4gh_2WLG4w?startTime=1764478344000
 
-Enter a port number and start the server.
-
-Running the Client
-
-Navigate to the client module’s main class.
-
-Run the client application.
-
-Enter the server IP address and port number.
-
-Place bets and play the game.
-
-Demo Video
-
-A short demonstration video of the program can be viewed here:
-
-(Insert your Google Drive or YouTube link here)
-
-The video is also submitted on Blackboard as required.
-
-Notes
-
-The client and server must be run separately.
-
-Only source code and configuration files are included in the repository.
-
-Build and IDE files (such as .idea, .iml, and target/) are intentionally excluded.
+## Notes
+- The client and server must be run separately.
+- Only source files are included in the repo. Build folders (like `target`) and IDE files (`.idea`, `.iml`) are ignored.
+- Works locally with IP `127.0.0.1` unless you’re testing over a network.
